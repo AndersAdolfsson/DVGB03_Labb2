@@ -21,10 +21,9 @@ BST new_BST(int val)
 //-----------------------------------------------------------------------------
 BST bst_add(BST T, int v)
 {
-	return	!T            	?	new_BST(v)                            :
-		v < get_val(T)	?	cons(add(get_LC(T), v), T, get_RC(T)) :
-		v > get_val(T)	?	cons(get_LC(T), T, add(get_RC(T), v)) :
-		/* duplicate */		T;
+	return	!T ? new_BST(v) : v < get_val(T) 
+	? cons(add(get_LC(T), v), T, get_RC(T)) : v > get_val(T)
+	? cons(get_LC(T), T, add(get_RC(T), v)) : /* duplicate */ T;
 }
 //-----------------------------------------------------------------------------
 // bst_rem: removes the value val from the BST (if it exists)
@@ -85,24 +84,38 @@ void bfs(BST T, int* a, int max)
 //-----------------------------------------------------------------------------
 bool is_member(BST T, int val)
 {
-	// TODO
-	return 	false;
+	if(T == NULL)
+		return false;
+
+	const int current = get_val(T);
+
+	if(val == current)
+		return true;
+
+	if(val < current)
+		return is_member(get_LR(T), val);
+
+	return is_member(get_RC(T), val);
 }
 //-----------------------------------------------------------------------------
 // height: returns height of BST T
 //-----------------------------------------------------------------------------
 int height(BST T)
 {
-	// TODO
-	return 0;
+	if(T == NULL)
+		return 0;
+
+	return 1 + max(height(get_LC(T)), height(get_RC(T)));
 }
 //-----------------------------------------------------------------------------
 // size: returns size of BST T
 //-----------------------------------------------------------------------------
 int size(BST T)
 {
-	// TODO
-	return 0;
+	if(T == NULL)
+		return 0;
+
+	return 1 + size(get_LC(T)) + size(get_RC(T));
 }
 //-----------------------------------------------------------------------------
 // private helper functions, not exported

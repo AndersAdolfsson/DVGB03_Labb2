@@ -28,12 +28,19 @@ void print_tree(BST T)
 void print_array(int* a, int size)
 {
 	printf("[");
-	if(size == 0){printf("]\n");return;}
+	if(size == 0)
+	{
+		printf("]\n");return;
+	}
+
 	for(int i = 0 ; i < size ; i++)
+	{
 		if(a[i] != X)
 			printf("%d%s",a[i],i<size-1?", ":"]");
 		else
 			printf("'*'%s",i<size-1?", ":"]");
+	}
+		
 	printf("\n");
 }
 //-----------------------------------------------------------------------------
@@ -88,10 +95,12 @@ int get_int(char* prompt)
 BST ui_add(BST T)
 {
 	int val;
-	do{
+	do
+	{
 		val = get_int("Enter value to be added> ");
 		if(val == X)printf("Error: not allowed in tree\n");
-	}while(val == X);
+	} while(val == X);
+
 	if(echo)printf("%d\n", val);
 	return add(T, val);
 }
@@ -101,10 +110,12 @@ BST ui_add(BST T)
 BST ui_rem(BST T)
 {
 	int val;
-	do{
+	do
+	{
 		val = get_int("Enter value to be deleted> ");
 		if(val == X)printf("Error: not allowed in tree\n");
-	}while(val == X);
+	} while(val == X);
+
 	if(echo)printf("%d\n", val);
 	return rem(T, val);
 }
@@ -114,10 +125,12 @@ BST ui_rem(BST T)
 void ui_find(BST T)
 {
 	int val;
-	do{
+	do
+	{
 		val = get_int("Enter value to search for> ");
 		if(val == X)printf("Error: not allowed in tree\n");
-	}while(val == X);
+	} while(val == X);
+
 	if(echo)printf("%d\n", val);
 	printf("%d is a%smember\n", val, is_member(T,val)?" ":" non-");
 }
@@ -135,7 +148,8 @@ void run(char m, bool e)
 	echo = e;
 	printf("[INFO] running in %s mode\n",m=='a'?"AVL":"BST");
 	print_menu();
-	do {
+	do
+	{
 		val = get_choice("menu> ");
 		switch(val)
 		{
