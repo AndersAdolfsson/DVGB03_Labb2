@@ -12,8 +12,8 @@ static void _inorder(BST T, int* pos, int* a);
 static void _postorder(BST T, int* pos, int* a);
 static void _bfs(BST T, int* a, int parentIndex, int maxIndex);
 static BST _remove_root(BST T);
-static BST _find_min(BST T);
-static BST _find_max(BST T);
+static BST _findmin(BST T);
+static BST _findmax(BST T);
 //-----------------------------------------------------------------------------
 // public functions, exported through bst.h
 //-----------------------------------------------------------------------------
@@ -213,7 +213,7 @@ static BST _remove_root(BST T)
     }
 
     bool use_left = height(left) >= height(right);
-    BST replacement = use_left ? _find_max(left) : _find_min(right);
+    BST replacement = use_left ? _findmax(left) : _findmin(right);
     int value = get_val(replacement);
 
     set_val(T, value);
@@ -224,7 +224,7 @@ static BST _remove_root(BST T)
     return set_RC(T, rem(right, value));
 }
 
-static BST _find_min(BST T)
+static BST _findmin(BST T)
 {
     while (get_LC(T) != NULL)
         T = get_LC(T);
@@ -232,7 +232,7 @@ static BST _find_min(BST T)
     return T;
 }
 
-static BST _find_max(BST T)
+static BST _findmax(BST T)
 {
     while (get_RC(T) != NULL)
         T = get_RC(T);

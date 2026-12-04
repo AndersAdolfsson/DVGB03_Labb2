@@ -50,8 +50,36 @@ void print_array(int* a, int size)
 void print_2d(int* a, int maxnodes)
 {
 	printf("\nTree 2d\n");
-	// TODO
-	printf("\n");
+
+    if (maxnodes <= 0)
+        return;
+
+    const int height = (int)log2(maxnodes) + 1;
+    const int nodewidth = 5;
+    const int totalwidth = nodewidth * (int)pow(2, height);
+    int numindex = 0;
+
+    for (int level = 0; level < height; level++)
+    {
+        const int rowslots = (int)pow(2, level);
+        const int areawidth = totalwidth / rowslots;
+        const int padding = (areawidth - nodewidth) / 2;
+
+        for (int j = 0; j < rowslots && numindex < maxnodes; j++)
+        {
+            printf("%*s", padding, "");
+
+            if (a[numindex] == X)
+                printf("%*s", nodewidth, "X");
+            else
+                printf("%*d", nodewidth, a[numindex]);
+
+            printf("%*s", areawidth - nodewidth - padding, "");
+            numindex++;
+        }
+
+        printf("\n");
+    }
 }
 //-----------------------------------------------------------------------------
 // prints the menu
