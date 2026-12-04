@@ -107,7 +107,7 @@ bool is_member(BST T, int val)
 		return true;
 
 	if(val < current)
-		return is_member(get_LR(T), val);
+		return is_member(get_LC(T), val);
 
 	return is_member(get_RC(T), val);
 }
@@ -119,7 +119,7 @@ int height(BST T)
 	if(T == NULL)
 		return 0;
 
-	return 1 + max(height(get_LC(T)), height(get_RC(T)));
+	return 1 + fmax(height(get_LC(T)), height(get_RC(T)));
 }
 //-----------------------------------------------------------------------------
 // size: returns size of BST T
