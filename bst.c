@@ -11,6 +11,9 @@ static void _preorder(BST T, int* pos, int* a);
 static void _inorder(BST T, int* pos, int* a);
 static void _postorder(BST T, int* pos, int* a);
 static void _bfs(BST T, int* a, int parentIndex, int maxIndex);
+static BST _remove_root(BST T);
+static BST _find_min(BST T);
+static BST _find_max(BST T);
 //-----------------------------------------------------------------------------
 // public functions, exported through bst.h
 //-----------------------------------------------------------------------------
@@ -33,8 +36,16 @@ BST bst_add(BST T, int v)
 //-----------------------------------------------------------------------------
 BST bst_rem(BST T, int val)
 {
-	// TODO
-	return T;
+	if (T == NULL)
+        return NULL;
+
+    if (val < get_val(T))
+        return set_LC(T, rem(get_LC(T), val));
+
+    if (val > get_val(T))
+        return set_RC(T, rem(get_RC(T), val));
+
+    return _remove_root(T);
 }
 //-----------------------------------------------------------------------------
 // preorder: puts the BST T values into array a in preorder
@@ -187,4 +198,44 @@ static void _bfs(BST T, int* a, int parentIndex, int maxIndex)
 			_bfs(RC, a, RCIndex, maxIndex);
 		}
 	}
+}
+
+static BST _remove_root(BST T)
+{
+    BST left = get_LC(T);
+    BST right = get_RC(T);
+
+    if (left == NULL || right == NULL)
+    {
+        BST replacement = left != NULL ? left : right;
+        free(T);
+        return replacement;
+    }
+
+    bool use_left = height(left) >= height(right);
+    BST replacement = use_left ? _find_max(left) : _find_min(right);
+    int value = get_val(replacement);
+
+    set_val(T, value);
+
+    if (use_left)
+        return set_LC(T, rem(left, value));
+
+    return set_RC(T, rem(right, value));
+}
+
+static BST _find_min(BST T)
+{
+    while (get_LC(T) != NULL)
+        T = get_LC(T);
+
+    return T;
+}
+
+static BST _find_max(BST T)
+{
+    while (get_RC(T) != NULL)
+        T = get_RC(T);
+
+    return T;
 }
