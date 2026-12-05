@@ -12,8 +12,7 @@ static void _inorder(BST T, int* pos, int* a);
 static void _postorder(BST T, int* pos, int* a);
 static void _bfs(BST T, int* a, int parentIndex, int maxIndex);
 static BST _remove_root(BST T);
-static BST _findmin(BST T);
-static BST _findmax(BST T);
+
 //-----------------------------------------------------------------------------
 // public functions, exported through bst.h
 //-----------------------------------------------------------------------------
@@ -143,6 +142,26 @@ int size(BST T)
 	return 1 + size(get_LC(T)) + size(get_RC(T));
 }
 //-----------------------------------------------------------------------------
+// findmin: returns leaf node with smallest value
+//-----------------------------------------------------------------------------
+BST findmin(BST T)
+{
+    while (get_LC(T) != NULL)
+        T = get_LC(T);
+
+    return T;
+}
+//-----------------------------------------------------------------------------
+// findmax: returns leaf node with largest value
+//-----------------------------------------------------------------------------
+BST findmax(BST T)
+{
+    while (get_RC(T) != NULL)
+        T = get_RC(T);
+
+    return T;
+}
+//-----------------------------------------------------------------------------
 // private helper functions, not exported
 //-----------------------------------------------------------------------------
 static void _preorder(BST T, int* pos, int* a)
@@ -222,20 +241,4 @@ static BST _remove_root(BST T)
         return set_LC(T, rem(left, value));
 
     return set_RC(T, rem(right, value));
-}
-
-static BST _findmin(BST T)
-{
-    while (get_LC(T) != NULL)
-        T = get_LC(T);
-
-    return T;
-}
-
-static BST _findmax(BST T)
-{
-    while (get_RC(T) != NULL)
-        T = get_RC(T);
-
-    return T;
 }

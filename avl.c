@@ -45,24 +45,38 @@ AVL balance(AVL T)
 static AVL srr(AVL T)
 {
 	if(DEBUG)printf("srr\n");
-	// TODO
-	return T;
+
+	AVL newroot = get_LC(T);
+    AVL middle = get_RC(newroot);
+
+    set_LC(T, middle);
+    set_RC(newroot, T);
+
+    return newroot;
 }
 static AVL slr(AVL T)
 {
 	if(DEBUG)printf("slr\n");
-	// TODO
-	return T;
+	
+	AVL newroot = get_RC(T);
+    AVL middle = get_LC(newroot);
+
+    set_RC(T, middle);
+    set_LC(newroot, T);
+
+    return newroot;
 }
 static AVL drr(AVL T)
 {
 	if(DEBUG)printf("drr\n");
-	// TODO
-	return T;
+
+	set_LC(T, slr(get_LC(T)));
+    return srr(T);
 }
 static AVL dlr(AVL T)
 {
 	if(DEBUG)printf("drr\n");
-	// TODO
-	return T;
+	
+	set_RC(T, srr(get_RC(T)));
+    return slr(T);
 }
