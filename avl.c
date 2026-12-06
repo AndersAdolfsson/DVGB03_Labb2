@@ -19,8 +19,8 @@ static AVL dlr(AVL T);
 AVL avl_add(AVL T, int val)
 {
 	if(DEBUG)printf("avl_add (%d)\n",val);
-	// TODO
-	return T;
+	
+	return balance(bst_add(T, val));
 }
 //-----------------------------------------------------------------------------
 // avl_rem: removes the value val from AVL T in a balanced fashion
@@ -28,16 +28,40 @@ AVL avl_add(AVL T, int val)
 AVL avl_rem(AVL T, int val)
 {
 	if(DEBUG)printf("avl_rem (%d)\n",val);
-	// TODO
-	return T;
+
+	return balance(bst_rem(T, val));
 }
 //-----------------------------------------------------------------------------
 // balance: balances the AVL tree T if needed
 //-----------------------------------------------------------------------------
 AVL balance(AVL T)
 {
-	// TODO
-	return srr(slr(drr(dlr(T))));
+	AVL LC = get_LC(T);
+    AVL RC = get_RC(T);
+
+    int difference = height(LC) - height(RC);
+
+    if (difference > 1)
+    {
+        if (height(get_LC(LC)) >= height(get_RC(LC)))
+		{
+			return srr(T);
+		}
+            
+        return drr(T);
+    }
+
+    if (difference < -1)
+    {
+        if (height(get_RC(RC)) >= height(get_LC(RC)))
+		{
+			return slr(T);
+		}
+
+        return dlr(T);
+    }
+
+    return T;
 }
 //=============================================================================
 // Private functions, for local use only
