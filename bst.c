@@ -232,7 +232,7 @@ static BST _remove_root(BST T)
     }
 
     bool use_left = height(left) >= height(right);
-    BST replacement = use_left ? _findmax(left) : _findmin(right);
+    BST replacement = use_left ? findmax(left) : findmin(right);
     int value = get_val(replacement);
 
     set_val(T, value);
