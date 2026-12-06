@@ -99,7 +99,7 @@ static AVL drr(AVL T)
 }
 static AVL dlr(AVL T)
 {
-	if(DEBUG)printf("drr\n");
+	if(DEBUG)printf("dlr\n");
 	
 	set_RC(T, srr(get_RC(T)));
     return slr(T);

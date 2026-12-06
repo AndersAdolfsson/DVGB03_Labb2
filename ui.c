@@ -70,7 +70,7 @@ void print_2d(int* a, int maxnodes)
             printf("%*s", padding, "");
 
             if (a[numindex] == X)
-                printf("%*s", nodewidth, "X");
+                printf("%*s", nodewidth, "*");
             else
                 printf("%*d", nodewidth, a[numindex]);
 
