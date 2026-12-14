@@ -1,3 +1,4 @@
+// Anders Adolfsson & Oliver Jansson
 // main.c
 #include "ui.h"
 #include <unistd.h>

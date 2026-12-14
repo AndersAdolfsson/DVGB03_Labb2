@@ -1,3 +1,4 @@
+// Anders Adolfsson & Oliver Jansson
 //ui.c
 #include "ui.h"
 #include "global.h"

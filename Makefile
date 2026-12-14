@@ -1,3 +1,4 @@
+# Anders Adolfsson & Oliver Jansson
 CFLAGS = -Wall
 # Remove this -lm flag on Mac
 LDLIBS = -lm

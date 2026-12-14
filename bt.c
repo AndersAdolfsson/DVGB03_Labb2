@@ -1,3 +1,4 @@
+// Anders Adolfsson & Oliver Jansson
 #include <stdio.h>
 #include <stdlib.h>
 #include "bt.h"

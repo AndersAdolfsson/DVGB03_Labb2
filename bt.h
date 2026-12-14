@@ -1,3 +1,4 @@
+// Anders Adolfsson & Oliver Jansson
 // BT.h
 #ifndef BT_H
 #define BT_H

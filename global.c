@@ -1,3 +1,4 @@
+// Anders Adolfsson & Oliver Jansson
 // global.c
 #include "global.h"
 tree_func add;	// definition of "polymorphic" function pointer
